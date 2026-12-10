@@ -308,7 +308,9 @@ if [[ "${WRT_CONFIG:-}" == *AP3000M* ]]; then
 	UPDATE_PACKAGE "luci-app-airpi-fancontrol" "LianXia233/luci-app-airpi3000m-fancontrol" "main" "all"
 fi
 UPDATE_PACKAGE "luci-app-mt5700m" "LianXia233/luci-app-mt5700m" "main"
-UPDATE_PACKAGE "luci-app-h5000m-netmode" "LianXia233/luci-app-h5000m-netmode" "main"
+# 克隆 IRIS-Alpha fork 而非上游 LianXia233：上游 main（04b3fe3）还缺「仅此出口单栈切换回滚」
+# 等修复及随之重编的预编译 ELF，而固件打包的正是 root/usr/sbin 下这份二进制。
+UPDATE_PACKAGE "luci-app-h5000m-netmode" "IRIS-Alpha/luci-app-h5000m-netmode" "main"
 
 # ===== luci-app-h5000m-netmode 的 src/ 目录清理（2026-09-29 MTK-AUTO #100 全矩阵失败根因）=====
 # 该插件后端已重写为 Rust crate，仓库里保留 src/（Rust 源码），并把预编译的静态 ELF
